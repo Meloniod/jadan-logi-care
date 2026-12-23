@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { ArrowDown, ArrowUpRight, Check, ChevronDown, ClipboardCheck, Clock3, Menu, Plane, ShieldCheck, Users, X } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Check, ChevronDown, ClipboardCheck, Clock3, Menu, Plane, ShieldCheck, Users, X, Flag, CalendarDays, Compass } from 'lucide-react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -75,6 +75,7 @@ function App() {
             <a href="#about" onClick={closeMenu}>Our model</a>
             <a href="#services" onClick={closeMenu}>Capabilities</a>
             <a href="#fleet" onClick={closeMenu}>Fleet</a>
+            <a href="#events" onClick={closeMenu}>Events & leisure</a>
             <a href="#programme" onClick={closeMenu}>Kyalami 2027</a>
             <a className="nav-cta" href="#contact" onClick={closeMenu}>Request a quote <ArrowUpRight size={15} /></a>
           </nav>
@@ -197,10 +198,40 @@ function App() {
           </div>
         </section>
 
+        <section className="events-section section-pad" id="events">
+          <div className="container">
+            <div className="events-heading" data-reveal>
+              <div><span className="section-index">05 — EVENTS, LEISURE & TRAVEL</span><h2>Make the occasion.<br /><em>We'll move the people.</em></h2></div>
+              <p>From a single-day outing to a multi-stop itinerary, Jadan can coordinate passenger transport for private groups, event organisers and travel partners across Gauteng and beyond by arrangement.</p>
+            </div>
+            <div className="events-grid">
+              <article className="event-card" data-reveal>
+                <div className="event-icon"><Flag /></div><span className="event-number">01 / GOLF & SPORT</span>
+                <h3>Golf days & sporting events</h3>
+                <p>Transport for golf days, corporate tournaments and sporting occasions, with space planning for passengers, clubs and event luggage.</p>
+                <a href="#contact">Plan event transport <ArrowUpRight size={15} /></a>
+              </article>
+              <article className="event-card" data-reveal>
+                <div className="event-icon"><CalendarDays /></div><span className="event-number">02 / LEISURE & OCCASIONS</span>
+                <h3>Leisure days & group outings</h3>
+                <p>Coordinated transfers for celebrations, dining experiences, private functions, day trips and special group occasions.</p>
+                <a href="#contact">Arrange group movement <ArrowUpRight size={15} /></a>
+              </article>
+              <article className="event-card" data-reveal>
+                <div className="event-icon"><Compass /></div><span className="event-number">03 / TRAVEL PARTNERS</span>
+                <h3>Tailored travel packages</h3>
+                <p>Flexible transport itineraries for local getaways, multi-stop journeys and destination experiences, developed with your travel or DMC partner.</p>
+                <a href="#contact">Discuss an itinerary <ArrowUpRight size={15} /></a>
+              </article>
+            </div>
+            <p className="events-note">Jadan provides and coordinates the ground transport component. Activities, accommodation, venue bookings, guides and other package inclusions are arranged separately or through the relevant travel partner, as agreed in writing. All services are subject to itinerary, vehicle availability and confirmation.</p>
+          </div>
+        </section>
+
         <section className="contact-section section-pad" id="contact">
           <div className="container contact-layout">
             <div className="contact-copy" data-reveal>
-              <span className="section-index">05 — START A CONVERSATION</span>
+              <span className="section-index">06 — START A CONVERSATION</span>
               <h2>Let's plan your<br /><em>next movement.</em></h2>
               <p>Share your dates, passenger volumes, vehicle requirements and itinerary. We'll work with you to shape a fleet solution for your programme.</p>
               <div className="contact-details">
@@ -213,7 +244,7 @@ function App() {
               <form className="contact-form" onSubmit={handleSubmit}>
                 <label>Your name<input required name="name" placeholder="Full name" /></label>
                 <label>Business email<input required type="email" name="email" placeholder="name@company.com" /></label>
-                <label>Programme requirement<select required name="service" defaultValue=""><option value="" disabled>Select a requirement</option><option>Dedicated fleet retainer</option><option>Event and crew rotations</option><option>Airport transfers</option><option>White-label transport fulfilment</option><option>Other / tailored programme</option></select><ChevronDown className="select-chevron" size={16} /></label>
+                <label>Programme requirement<select required name="service" defaultValue=""><option value="" disabled>Select a requirement</option><option>Dedicated fleet retainer</option><option>Event and crew rotations</option><option>Airport transfers</option><option>White-label transport fulfilment</option><option>Golf day or sporting event</option><option>Leisure event or group outing</option><option>Travel package / multi-stop itinerary</option><option>Other / tailored programme</option></select><ChevronDown className="select-chevron" size={16} /></label>
                 <label>Dates, passenger numbers and itinerary<textarea name="message" rows={3} placeholder="Tell us about your programme..." /></label>
                 <button className="button button-gold submit-button" type="submit">Continue to email <ArrowUpRight size={17} /></button>
                 <p className="form-disclaimer">Your email app will open with the enquiry addressed to jadanholdings@outlook.com. Review the message and press Send to submit it.</p>
