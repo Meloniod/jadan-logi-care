@@ -36,7 +36,7 @@ npm run preview
 ```
 
 ## Before launch
-- Connect the enquiry form to an approved endpoint or CRM. It currently does not transmit submissions.
+- The enquiry form opens the visitor's default email application with a pre-addressed, pre-filled message to jadanholdings@outlook.com. The visitor must review and press Send. For direct website submission without requiring the visitor's email app, connect a server-side email provider / CRM.
 - Confirm all public-facing business wording, rate validity and programme availability with Jadan.
 - Replace stock photography with verified photographs of the actual allocated vehicles once programme requirements are confirmed.
 - Provide assigned-unit compliance documents directly to clients during booking / confirmation; do not publish personal or sensitive driver documents publicly.
