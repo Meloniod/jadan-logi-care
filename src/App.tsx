@@ -1,22 +1,22 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, Globe2, Menu, PackageCheck, Route, ShieldCheck, Truck, Warehouse, X } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, ClipboardCheck, Clock3, Menu, Plane, ShieldCheck, Users, Van, X } from 'lucide-react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const services = [
-  { number: '01', icon: Truck, title: 'Road Freight & Transport', copy: 'Flexible road transport solutions designed to move goods reliably between suppliers, facilities and destinations.' },
-  { number: '02', icon: Warehouse, title: 'Warehousing & Storage', copy: 'Organised storage and handling that helps keep inventory accessible, protected and moving efficiently.' },
-  { number: '03', icon: Route, title: 'Distribution & Delivery', copy: 'Coordinated distribution support that connects the final mile to the bigger supply-chain picture.' },
-  { number: '04', icon: PackageCheck, title: 'Logistics Coordination', copy: 'Practical planning, communication and shipment coordination to bring greater visibility to every movement.' },
+  { number: '01', icon: Users, title: 'Dedicated fleet retainers', copy: 'Daily or 24-hour vehicle retainers for corporate teams, event crews, engineers and VIP movements.' },
+  { number: '02', icon: Clock3, title: 'Crew and team rotations', copy: 'Planned and on-call transfers between hotels, accommodation hubs, venues and operational sites.' },
+  { number: '03', icon: Plane, title: 'Airport transfers', copy: 'Scheduled or on-demand connections to O.R. Tambo International and Lanseria International airports.' },
+  { number: '04', icon: ClipboardCheck, title: 'White-label fulfilment', copy: 'Discreet trade-partner execution with client branding, welcome boards and a single accountable contact.' },
 ]
 
-const capabilities = [
-  'Business-focused logistics planning',
-  'Responsive communication and coordination',
-  'Flexible transport and distribution support',
-  'A consistent focus on care and accountability',
+const assurances = [
+  'Vetted, licensed commercial transport operators',
+  'Formal service-level agreements with delivery partners',
+  'Operating licences, PrDP drivers and passenger liability cover',
+  'Direct Co-Director oversight and standby backup coordination',
 ]
 
 function App() {
@@ -32,36 +32,15 @@ function App() {
         .from('.hero-stamp', { scale: 0.82, opacity: 0, duration: 0.8 }, '-=0.55')
 
       gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((element) => {
-        gsap.from(element, {
-          y: 42,
-          opacity: 0,
-          duration: 0.9,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: element, start: 'top 86%', once: true },
-        })
+        gsap.from(element, { y: 42, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: element, start: 'top 86%', once: true } })
       })
-
-      gsap.from('.service-card', {
-        y: 38,
-        opacity: 0,
-        stagger: 0.12,
-        duration: 0.8,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: '.services-grid', start: 'top 82%', once: true },
-      })
-
-      gsap.to('.hero-image', {
-        yPercent: 12,
-        ease: 'none',
-        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
-      })
+      gsap.from('.service-card', { y: 38, opacity: 0, stagger: 0.12, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.services-grid', start: 'top 82%', once: true } })
+      gsap.to('.hero-image', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
     }, root)
-
     return () => ctx.revert()
   }, [])
 
   const closeMenu = () => setMenuOpen(false)
-
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setSubmitted(true)
@@ -69,7 +48,7 @@ function App() {
 
   return (
     <div ref={root} className="site-shell">
-      <div className="announcement"><span className="announcement-dot" /> Logistics built around your business <span className="announcement-divider">/</span> South Africa</div>
+      <div className="announcement"><span className="announcement-dot" /> B2B GROUND TRANSPORT & FLEET FULFILMENT <span className="announcement-divider">/</span> FOURWAYS, SOUTH AFRICA</div>
       <header className="site-header">
         <div className="container nav-inner">
           <a className="brand" href="#home" aria-label="Jadan Holdings Logistics home" onClick={closeMenu}>
@@ -78,10 +57,11 @@ function App() {
           </a>
           <button className="menu-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
           <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'}>
-            <a href="#about" onClick={closeMenu}>About us</a>
-            <a href="#services" onClick={closeMenu}>Our services</a>
-            <a href="#approach" onClick={closeMenu}>Our approach</a>
-            <a className="nav-cta" href="#contact" onClick={closeMenu}>Let's talk <ArrowUpRight size={15} /></a>
+            <a href="#about" onClick={closeMenu}>Our model</a>
+            <a href="#services" onClick={closeMenu}>Capabilities</a>
+            <a href="#fleet" onClick={closeMenu}>Fleet</a>
+            <a href="#programme" onClick={closeMenu}>Kyalami 2027</a>
+            <a className="nav-cta" href="#contact" onClick={closeMenu}>Request a quote <ArrowUpRight size={15} /></a>
           </nav>
         </div>
       </header>
@@ -93,43 +73,40 @@ function App() {
           <div className="hero-grid" />
           <div className="container hero-content">
             <div className="hero-copy-block">
-              <div className="eyebrow hero-kicker"><span /> LOGISTICS. WITHOUT COMPROMISE.</div>
-              <h1 className="hero-title">
-                <span className="hero-title-line">Moving your</span>
-                <span className="hero-title-line">business <em>forward.</em></span>
-              </h1>
-              <p className="hero-copy">Dependable logistics and transport solutions, delivered with the precision, care and commitment your business deserves.</p>
+              <div className="eyebrow hero-kicker"><span /> YOUR LOCAL FLEET FULFILMENT PARTNER</div>
+              <h1 className="hero-title"><span className="hero-title-line">Ground transport,</span><span className="hero-title-line"> <em>beautifully</em> coordinated.</span></h1>
+              <p className="hero-copy">Dedicated B2B passenger transport for corporate programmes, destination management companies and event operations — delivered through a carefully managed partner fleet.</p>
               <div className="hero-actions">
-                <a className="button button-gold" href="#services">Explore our services <ArrowUpRight size={17} /></a>
-                <a className="text-link light-link" href="#about">Discover Jadan <ArrowDown size={16} /></a>
+                <a className="button button-gold" href="#contact">Discuss your programme <ArrowUpRight size={17} /></a>
+                <a className="text-link light-link" href="#about">How we work <ArrowDown size={16} /></a>
               </div>
             </div>
-            <div className="hero-stamp"><span className="stamp-ring">JH</span><span className="stamp-caption">COMMITMENT IN<br />EVERY MOVEMENT</span></div>
-            <div className="hero-bottom"><span>01 / 03</span><span className="hero-bottom-line" /><span>BUILT TO MOVE BUSINESS</span></div>
+            <div className="hero-stamp"><span className="stamp-ring">JH</span><span className="stamp-caption">ONE PARTNER.<br />CLEAR ACCOUNTABILITY.</span></div>
+            <div className="hero-bottom"><span>FOURWAYS / GAUTENG</span><span className="hero-bottom-line" /><span>BUILT AROUND YOUR PROGRAMME</span></div>
           </div>
         </section>
 
         <section className="trust-strip">
           <div className="container trust-inner">
-            <p>THE STANDARD IS SIMPLE</p>
-            <div><ShieldCheck /><span>Accountability</span></div>
-            <div><Route /><span>Coordination</span></div>
-            <div><Globe2 /><span>Forward thinking</span></div>
+            <p>THE JADAN STANDARD</p>
+            <div><ShieldCheck /><span>Vetted operators</span></div>
+            <div><ClipboardCheck /><span>Formal SLAs</span></div>
+            <div><Users /><span>Co-Director oversight</span></div>
           </div>
         </section>
 
         <section className="intro-section section-pad" id="about">
           <div className="container intro-layout">
             <div className="intro-aside" data-reveal>
-              <span className="section-index">01 — WHO WE ARE</span>
+              <span className="section-index">01 — OUR OPERATING MODEL</span>
               <div className="vertical-rule" />
-              <span className="aside-note">A considered approach<br />to moving business.</span>
+              <span className="aside-note">A flexible fleet.<br />One accountable partner.</span>
             </div>
             <div className="intro-main" data-reveal>
-              <div className="eyebrow dark-eyebrow"><span /> INTRODUCING JADAN HOLDINGS</div>
-              <h2>Logistics is more than moving goods. <em>It's moving business forward.</em></h2>
+              <div className="eyebrow dark-eyebrow"><span /> HOW JADAN WORKS</div>
+              <h2>We don't own the fleet. We <em>own the coordination.</em></h2>
               <div className="intro-bottom">
-                <p>At Jadan Holdings Logistics, we believe dependable logistics starts with understanding what matters to your business. Our approach brings together practical coordination, responsive service and a commitment to doing things properly.</p>
+                <p>Jadan Holdings operates a partner-fleet model tailored to each client programme. We work exclusively with vetted, licensed commercial operators under formal service-level agreements, with direct Co-Director oversight. That means clients have one accountable point of contact, planned backup on our end and a transport solution shaped around their actual requirements.</p>
                 <a className="circle-link" href="#contact" aria-label="Contact Jadan"><ArrowUpRight /></a>
               </div>
             </div>
@@ -139,8 +116,8 @@ function App() {
         <section className="services-section section-pad" id="services">
           <div className="container">
             <div className="section-heading" data-reveal>
-              <div><span className="section-index light-index">02 — WHAT WE DO</span><h2>Solutions that keep<br /><em>business in motion.</em></h2></div>
-              <p>From the first mile to the final destination, our service approach is built around dependable execution and clear communication.</p>
+              <div><span className="section-index light-index">02 — B2B TRANSPORT CAPABILITIES</span><h2>People in the right place.<br /><em>At the right time.</em></h2></div>
+              <p>Local trade fulfilment for DMCs, corporate travel partners, event organisers and teams that need dependable ground transport capacity.</p>
             </div>
             <div className="services-grid">
               {services.map(({ number, icon: Icon, title, copy }) => (
@@ -151,23 +128,28 @@ function App() {
                 </article>
               ))}
             </div>
-            <div className="services-foot"><span>BUILT AROUND YOUR OPERATION</span><span className="gold-line" /><span>JH / LOGISTICS</span></div>
+            <div className="services-foot"><span>LOCAL TRADE FULFILMENT</span><span className="gold-line" /><span>JH / GROUND TRANSPORT</span></div>
           </div>
         </section>
 
-        <section className="approach-section section-pad" id="approach">
+        <section className="approach-section section-pad" id="fleet">
           <div className="container approach-layout">
             <div className="approach-visual" data-reveal>
               <div className="approach-photo" />
-              <div className="visual-caption"><span>JADAN HOLDINGS</span><span>PRECISION IN EVERY DETAIL</span></div>
+              <div className="visual-caption"><span>EXECUTIVE MULTI-PURPOSE VEHICLES</span><span>PHOTOGRAPHS SUBJECT TO ASSIGNED UNIT</span></div>
               <div className="visual-number">JH<span>.</span></div>
             </div>
             <div className="approach-copy" data-reveal>
-              <span className="section-index">03 — THE JADAN APPROACH</span>
-              <h2>Dependability is not a promise. <em>It's a practice.</em></h2>
-              <p className="approach-lead">Strong logistics partnerships are built on the details: clear expectations, considered planning and people who take ownership.</p>
-              <ul className="capability-list">{capabilities.map((item) => <li key={item}><span><Check size={14} /></span>{item}</li>)}</ul>
-              <a className="button button-navy" href="#contact">Work with Jadan <ArrowUpRight size={17} /></a>
+              <span className="section-index">03 — PARTNER FLEET</span>
+              <h2>Executive comfort. <em>Programme-ready capacity.</em></h2>
+              <p className="approach-lead">Our indicative fleet centres on late-model Hyundai Staria Executive / Luxury MPVs. Mercedes-Benz V-Class and Volkswagen Kombi / Caravelle equivalents may be arranged on request, subject to availability and programme requirements.</p>
+              <div className="fleet-specs">
+                <div><strong>Up to 8</strong><span>Passengers point-to-point</span></div>
+                <div><strong>5–6</strong><span>Passengers with full luggage or golf bags</span></div>
+              </div>
+              <ul className="capability-list">{assurances.map((item) => <li key={item}><span><Check size={14} /></span>{item}</li>)}</ul>
+              <p className="fleet-note">Vehicle photographs and unit-specific compliance documents are supplied for the assigned vehicles once programme requirements are confirmed.</p>
+              <a className="button button-navy" href="#contact">Plan your fleet requirement <ArrowUpRight size={17} /></a>
             </div>
           </div>
         </section>
@@ -175,31 +157,54 @@ function App() {
         <section className="statement-section">
           <div className="statement-bg" />
           <div className="container statement-content" data-reveal>
-            <span className="eyebrow"><span /> OUR COMMITMENT</span>
-            <h2>Every delivery carries<br />a <em>promise.</em></h2>
-            <p>We take that responsibility seriously — with a service mindset focused on care, communication and consistency.</p>
+            <span className="eyebrow"><span /> OUR ACCOUNTABILITY</span>
+            <h2>Many moving parts.<br /><em>One point of contact.</em></h2>
+            <p>Partner operators deliver the service under agreement. Jadan coordinates the programme, oversees delivery and remains accountable to the client.</p>
+          </div>
+        </section>
+
+        <section className="programme-section section-pad" id="programme">
+          <div className="container">
+            <div className="programme-heading" data-reveal>
+              <div><span className="section-index">04 — EVENT TRANSPORT / JANUARY 2027</span><h2>Kyalami race-week<br /><em>fleet support.</em></h2></div>
+              <p>Indicative B2B trade options for the 4–12 January 2027 event window, with early standby from Sunday, 3 January. Tailored to DMCs and international event programmes.</p>
+            </div>
+            <div className="programme-meta">
+              <span><strong>9 days</strong> / core event window</span><span><strong>60 km</strong> / included operating radius</span><span><strong>2–3 MPVs</strong> / indicative availability</span>
+            </div>
+            <div className="rate-grid" data-reveal>
+              <article className="rate-card"><span className="rate-label">OPTION 01</span><h3>Two-vehicle core</h3><div className="rate-price">R148,000</div><p>2 Hyundai Staria MPVs for 9 days</p><small>Indicative B2B trade rate · excl. VAT</small></article>
+              <article className="rate-card rate-featured"><span className="rate-label">OPTION 02</span><h3>Peak-day capacity</h3><div className="rate-price">R178,000</div><p>2 MPVs for 9 days, plus a 3rd MPV from 8–10 January</p><small>Indicative B2B trade rate · excl. VAT</small></article>
+              <article className="rate-card"><span className="rate-label">OPTION 03</span><h3>Three-vehicle fleet</h3><div className="rate-price">R218,000</div><p>3 Hyundai Staria MPVs for 9 days</p><small>Indicative B2B trade rate · excl. VAT</small></article>
+            </div>
+            <div className="programme-footnote"><p><strong>Operating area:</strong> 60 km radius covering Midrand, Fourways, Sandton, Kyalami, Lanseria and O.R. Tambo International Airport.</p><p><strong>Excess mileage:</strong> R10.50/km beyond the included 60 km radius. All options are indicative, subject to final itinerary, operating hours, vehicle allocation and written confirmation.</p></div>
+            <div className="programme-cta"><span>Need a different vehicle mix, shift pattern or programme duration?</span><a className="text-link" href="#contact">Request a tailored trade quote <ArrowUpRight size={15} /></a></div>
           </div>
         </section>
 
         <section className="contact-section section-pad" id="contact">
           <div className="container contact-layout">
             <div className="contact-copy" data-reveal>
-              <span className="section-index">04 — START A CONVERSATION</span>
-              <h2>Let's move<br /><em>forward together.</em></h2>
-              <p>Have a transport, distribution or logistics requirement? Tell us a little about your operation and the support you're looking for.</p>
-              <div className="contact-note"><span className="contact-note-line" /> JADAN HOLDINGS LOGISTICS <span>—</span> SOUTH AFRICA</div>
+              <span className="section-index">05 — START A CONVERSATION</span>
+              <h2>Let's plan your<br /><em>next movement.</em></h2>
+              <p>Share your dates, passenger volumes, vehicle requirements and itinerary. We'll work with you to shape a fleet solution for your programme.</p>
+              <div className="contact-details">
+                <a href="tel:+27826775337"><span>DIRECT CONTACT</span>+27 82 677 5337</a>
+                <a href="mailto:jadanholdings@outlook.com"><span>EMAIL</span>jadanholdings@outlook.com</a>
+                <div><span>CO-DIRECTOR</span>Kaya Jajula</div>
+              </div>
             </div>
             <div className="contact-form-wrap" data-reveal>
               {submitted ? (
-                <div className="form-success"><div><Check /></div><h3>Thank you for reaching out.</h3><p>Your details have been captured in this demo. Connect a form service or company inbox before launch to receive live enquiries.</p><button className="text-link" onClick={() => setSubmitted(false)}>Send another enquiry <ArrowRight size={15} /></button></div>
+                <div className="form-success"><div><Check /></div><h3>Thank you for your enquiry.</h3><p>This website form is currently a visual demo and has not sent your details. Please email Jadan directly or call the number shown while a live submission service is being connected.</p><button className="text-link" onClick={() => setSubmitted(false)}>Prepare another enquiry <ArrowRight size={15} /></button></div>
               ) : (
                 <form className="contact-form" onSubmit={handleSubmit}>
                   <label>Your name<input required name="name" placeholder="Full name" /></label>
                   <label>Business email<input required type="email" name="email" placeholder="name@company.com" /></label>
-                  <label>How can we help?<select required name="service" defaultValue=""><option value="" disabled>Select a service</option><option>Road freight & transport</option><option>Warehousing & storage</option><option>Distribution & delivery</option><option>Logistics coordination</option><option>Other / not sure yet</option></select><ChevronDown className="select-chevron" size={16} /></label>
-                  <label>Tell us about your requirements<textarea name="message" rows={3} placeholder="A few details about your logistics needs..." /></label>
+                  <label>Programme requirement<select required name="service" defaultValue=""><option value="" disabled>Select a requirement</option><option>Dedicated fleet retainer</option><option>Event and crew rotations</option><option>Airport transfers</option><option>White-label transport fulfilment</option><option>Other / tailored programme</option></select><ChevronDown className="select-chevron" size={16} /></label>
+                  <label>Dates, passenger numbers and itinerary<textarea name="message" rows={3} placeholder="Tell us about your programme..." /></label>
                   <button className="button button-gold submit-button" type="submit">Prepare enquiry <ArrowUpRight size={17} /></button>
-                  <p className="form-disclaimer">Demo enquiry form — connect your preferred submission service before publishing.</p>
+                  <p className="form-disclaimer">Demo form only — your details are not transmitted. Contact Jadan directly using the details shown.</p>
                 </form>
               )}
             </div>
@@ -210,10 +215,10 @@ function App() {
       <footer className="site-footer">
         <div className="container footer-main">
           <a className="brand footer-brand" href="#home"><span className="brand-mark"><span>J</span><i /></span><span className="brand-copy"><strong>JADAN</strong><small>HOLDINGS LOGISTICS</small></span></a>
-          <p>Moving business forward.<br /><span>With purpose. With precision.</span></p>
-          <a href="#home" className="back-top">BACK TO TOP <ArrowUpRight size={15} /></a>
+          <p>Ground transport, coordinated.<br /><span>One partner. Clear accountability.</span></p>
+          <a href="mailto:jadanholdings@outlook.com" className="back-top">CONTACT JADAN <ArrowUpRight size={15} /></a>
         </div>
-        <div className="container footer-bottom"><span>© {new Date().getFullYear()} Jadan Holdings Logistics. All rights reserved.</span><span>BUILT ON TRUST. DRIVEN BY PURPOSE.</span></div>
+        <div className="container footer-bottom"><span>© {new Date().getFullYear()} Jadan Holdings (Pty) Ltd. All rights reserved.</span><span>FOURWAYS, GAUTENG · SOUTH AFRICA</span></div>
       </footer>
     </div>
   )
