@@ -151,7 +151,7 @@ function App() {
           <div className="container approach-layout">
             <div className="approach-visual" data-reveal>
               <div className="approach-photo" />
-              <div className="visual-caption"><span>EXECUTIVE MULTI-PURPOSE VEHICLES</span><span>PHOTOGRAPHS SUBJECT TO ASSIGNED UNIT</span></div>
+              <div className="visual-caption"><span>EXECUTIVE MULTI-PURPOSE VEHICLES</span><span>ILLUSTRATIVE IMAGE · ACTUAL UNIT CONFIRMED ON REQUEST</span></div>
               <div className="visual-number">JH<span>.</span></div>
             </div>
             <div className="approach-copy" data-reveal>
