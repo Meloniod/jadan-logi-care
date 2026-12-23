@@ -43,3 +43,24 @@
 .contact-details span{font-size:8px;letter-spacing:.16em;color:#898d99;font-weight:700}
 @media(max-width:900px){.programme-heading{gap:25px}.programme-meta{gap:20px}.rate-card{padding:22px 18px}}
 @media(max-width:650px){.fleet-specs{gap:8px}.fleet-specs>div{padding:13px}.programme-heading{display:block}.programme-heading>p{margin-top:20px}.programme-meta{display:grid;grid-template-columns:1fr 1fr;gap:15px}.rate-grid{grid-template-columns:1fr}.rate-card{min-height:190px}.programme-footnote{grid-template-columns:1fr;gap:12px}.programme-cta{align-items:flex-start;flex-direction:column}.contact-details{margin-top:27px}}
+
+
+/* Events, leisure and tailored travel section */
+.events-section{background:#fff}
+.events-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:48px}
+.events-heading h2{font:600 clamp(40px,4.8vw,60px)/1.1 'Manrope';letter-spacing:-.055em;color:var(--navy);margin:25px 0 0}
+.events-heading h2 em{font-style:normal;color:var(--purple)}
+.events-heading>p{max-width:380px;font-size:12px;line-height:1.9;color:#737785;margin:0 0 5px}
+.events-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #dedbd4;border-bottom:1px solid #dedbd4}
+.event-card{min-height:310px;padding:27px 28px 26px 0;margin-right:28px;border-right:1px solid #e3e0d9;display:flex;flex-direction:column;align-items:flex-start}
+.event-card:last-child{border-right:0;margin-right:0}
+.event-icon{width:43px;height:43px;display:grid;place-items:center;background:#eee9f3;color:var(--purple);margin-bottom:25px}
+.event-icon svg{width:20px;stroke-width:1.5}
+.event-number{font-size:8px;font-weight:700;letter-spacing:.16em;color:#8a8d99}
+.event-card h3{font:600 20px 'Manrope';letter-spacing:-.035em;color:var(--navy);margin:17px 0 12px}
+.event-card p{font-size:11px;line-height:1.9;color:#737785;margin:0 0 24px;max-width:300px}
+.event-card>a{margin-top:auto;display:inline-flex;align-items:center;gap:10px;font-size:9px;font-weight:700;color:var(--purple)}
+.event-card>a:hover{color:var(--navy)}
+.events-note{max-width:900px;margin:24px 0 0;font-size:9px;line-height:1.8;color:#8a8d99}
+@media(max-width:900px){.events-heading{gap:25px}.event-card{padding-right:18px;margin-right:18px}}
+@media(max-width:650px){.events-heading{display:block}.events-heading>p{margin-top:20px}.events-grid{grid-template-columns:1fr}.event-card{min-height:0;margin:0!important;padding:25px 0;border-right:0;border-bottom:1px solid #e3e0d9}.event-card:last-child{border-bottom:0}.event-icon{margin-bottom:18px}.event-card p{max-width:100%;margin-bottom:18px}}
