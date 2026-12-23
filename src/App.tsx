@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, ClipboardCheck, Clock3, Menu, Plane, ShieldCheck, Users, X } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Check, ChevronDown, ClipboardCheck, Clock3, Menu, Plane, ShieldCheck, Users, X } from 'lucide-react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -22,7 +22,6 @@ const assurances = [
 function App() {
   const root = useRef<HTMLDivElement>(null)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [submitted, setSubmitted] = useState(false)
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -43,7 +42,23 @@ function App() {
   const closeMenu = () => setMenuOpen(false)
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    setSubmitted(true)
+    const values = new FormData(event.currentTarget)
+    const name = String(values.get('name') ?? '').trim()
+    const email = String(values.get('email') ?? '').trim()
+    const service = String(values.get('service') ?? '').trim()
+    const message = String(values.get('message') ?? '').trim()
+    const subject = `Jadan website enquiry — ${service || 'Transport requirement'}`
+    const body = [
+      'New enquiry from the Jadan Holdings Logistics website',
+      '',
+      `Name: ${name}`,
+      `Business email: ${email}`,
+      `Programme requirement: ${service}`,
+      '',
+      'Dates, passenger numbers and itinerary:',
+      message || 'Not provided',
+    ].join('\\n')
+    window.location.href = `mailto:jadanholdings@outlook.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
   }
 
   return (
@@ -195,18 +210,14 @@ function App() {
               </div>
             </div>
             <div className="contact-form-wrap" data-reveal>
-              {submitted ? (
-                <div className="form-success"><div><Check /></div><h3>Thank you for your enquiry.</h3><p>This website form is currently a visual demo and has not sent your details. Please email Jadan directly or call the number shown while a live submission service is being connected.</p><button className="text-link" onClick={() => setSubmitted(false)}>Prepare another enquiry <ArrowRight size={15} /></button></div>
-              ) : (
-                <form className="contact-form" onSubmit={handleSubmit}>
-                  <label>Your name<input required name="name" placeholder="Full name" /></label>
-                  <label>Business email<input required type="email" name="email" placeholder="name@company.com" /></label>
-                  <label>Programme requirement<select required name="service" defaultValue=""><option value="" disabled>Select a requirement</option><option>Dedicated fleet retainer</option><option>Event and crew rotations</option><option>Airport transfers</option><option>White-label transport fulfilment</option><option>Other / tailored programme</option></select><ChevronDown className="select-chevron" size={16} /></label>
-                  <label>Dates, passenger numbers and itinerary<textarea name="message" rows={3} placeholder="Tell us about your programme..." /></label>
-                  <button className="button button-gold submit-button" type="submit">Prepare enquiry <ArrowUpRight size={17} /></button>
-                  <p className="form-disclaimer">Demo form only — your details are not transmitted. Contact Jadan directly using the details shown.</p>
-                </form>
-              )}
+              <form className="contact-form" onSubmit={handleSubmit}>
+                <label>Your name<input required name="name" placeholder="Full name" /></label>
+                <label>Business email<input required type="email" name="email" placeholder="name@company.com" /></label>
+                <label>Programme requirement<select required name="service" defaultValue=""><option value="" disabled>Select a requirement</option><option>Dedicated fleet retainer</option><option>Event and crew rotations</option><option>Airport transfers</option><option>White-label transport fulfilment</option><option>Other / tailored programme</option></select><ChevronDown className="select-chevron" size={16} /></label>
+                <label>Dates, passenger numbers and itinerary<textarea name="message" rows={3} placeholder="Tell us about your programme..." /></label>
+                <button className="button button-gold submit-button" type="submit">Continue to email <ArrowUpRight size={17} /></button>
+                <p className="form-disclaimer">Your email app will open with the enquiry addressed to jadanholdings@outlook.com. Review the message and press Send to submit it.</p>
+              </form>
             </div>
           </div>
         </section>
