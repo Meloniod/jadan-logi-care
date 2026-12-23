@@ -35,6 +35,21 @@ npm run build
 npm run preview
 ```
 
+## Deploy to Vercel
+
+This repository is configured for Vercel's Vite build flow.
+
+1. Import `Meloniod/jadan-logi-care` into Vercel.
+2. Select the `feat/luxury-logistics-website` branch for the preview deployment, or use the merged production branch when ready.
+3. Keep the project root directory set to the repository root.
+4. Confirm the detected framework is **Vite**. The repository's `vercel.json` specifies:
+   - Install command: `npm install`
+   - Build command: `npm run build`
+   - Output directory: `dist`
+5. Deploy. No environment variables are currently required for the static website or its mailto enquiry handoff.
+
+The rewrite in `vercel.json` sends application routes to the Vite entry point so client-side navigation and direct URL visits resolve correctly. Static assets are still served as files by Vercel.
+
 ## Before launch
 - The enquiry form opens the visitor's default email application with a pre-addressed, pre-filled message to jadanholdings@outlook.com. The visitor must review and press Send. For direct website submission without requiring the visitor's email app, connect a server-side email provider / CRM.
 - Confirm all public-facing business wording, rate validity and programme availability with Jadan.
