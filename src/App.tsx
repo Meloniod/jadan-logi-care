@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, ClipboardCheck, Clock3, Menu, Plane, ShieldCheck, Users, Van, X } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, ClipboardCheck, Clock3, Menu, Plane, ShieldCheck, Users, X } from 'lucide-react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
